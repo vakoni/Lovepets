@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"> <!-- Указывает кодировку документа (UTF-8 для поддержки русских символов) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Обеспечивает правильное отображение на мобильных устройствах -->
+    <title>О питомнике - Lovepets</title> <!-- Заголовок страницы во вкладке браузера -->
+    <style>
+        /* Сброс стандартных отступов и полей для всех элементов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Упрощает расчет размеров элементов */
+            font-family: 'Arial', sans-serif; /* Устанавливает шрифт по умолчанию */
+        }
+        
+        /* Стили для тела документа */
+        body {
+            background-color: #fef6e4; /* Цвет фона страницы */
+            color: #33272a; /* Цвет текста по умолчанию */
+            line-height: 1.6; /* Межстрочный интервал */
+        }
+        
+        /* Контейнер для центрирования содержимого */
+        .container {
+            width: 90%; /* Ширина 90% от родительского элемента */
+            max-width: 1200px; /* Максимальная ширина */
+            margin: 0 auto; /* Центрирование по горизонтали */
+        }
+        
+        /* Стили шапки сайта */
+        header {
+            background: linear-gradient(135deg, #8bd3dd, #f582ae); /* Градиентный фон */
+            color: white; /* Цвет текста в шапке */
+            padding: 20px 0; /* Внутренние отступы сверху и снизу */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Тень под шапкой */
+        }
+        
+        /* Контейнер для содержимого шапки */
+        .header-content {
+            display: flex; /* Используем flexbox для layout */
+            justify-content: space-between; /* Распределяем пространство между элементами */
+            align-items: center; /* Выравниваем элементы по центру по вертикали */
+        }
+        
+        /* Стили для логотипа */
+        .logo {
+            display: flex; /* Flexbox для выравнивания элементов лого */
+            align-items: center; /* Выравниваем по центру по вертикали */
+        }
+        
+        /* Стили для изображения логотипа */
+        .logo img {
+            width: 50px; /* Ширина логотипа */
+            height: 50px; /* Высота логотипа */
+            margin-right: 15px; /* Отступ справа от логотипа */
+        }
+        
+        /* Стили для текстовой части логотипа */
+        .logo h1 {
+            font-size: 24px; /* Размер шрифта */
+            font-weight: bold; /* Жирное начертание */
+        }
+        
+        /* Стили навигационного меню */
+        nav ul {
+            display: flex; /* Flexbox для горизонтального меню */
+            list-style: none; /* Убираем маркеры списка */
+        }
+        
+        /* Стили пунктов меню */
+        nav ul li {
+            margin-left: 20px; /* Отступ слева между пунктами меню */
+        }
+        
+        /* Стили ссылок меню */
+        nav ul li a {
+            color: white; /* Цвет текста */
+            text-decoration: none; /* Убираем подчеркивание */
+            font-weight: 500; /* Полужирное начертание */
+            transition: color 0.3s; /* Плавное изменение цвета */
+            padding: 5px 10px; /* Внутренние отступы */
+            border-radius: 4px; /* Скругление углов */
+        }
+        
+        /* Стили при наведении на ссылки меню */
+        nav ul li a:hover {
+            color: #33272a; /* Цвет текста при наведении */
+            background-color: rgba(255, 255, 255, 0.3); /* Фон при наведении */
+        }
+        
+        /* Стили основного контента страницы */
+        .page-content {
+            padding: 60px 0; /* Внутренние отступы сверху и снизу */
+        }
+        
+        /* Стили заголовка секции */
+        .section-title {
+            text-align: center; /* Выравнивание по центру */
+            margin-bottom: 40px; /* Отступ снизу */
+            color: #33272a; /* Цвет текста */
+            font-size: 2rem; /* Размер шрифта */
+        }
+        
+        /* Стили контейнера с информацией */
+        .about-content {
+            background-color: white; /* Белый фон */
+            padding: 30px; /* Внутренние отступы */
+            border-radius: 8px; /* Скругление углов */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Тень */
+        }
+        
+        /* Стили текстового блока */
+        .about-text {
+            margin-bottom: 30px; /* Отступ снизу */
+        }
+        
+        /* Стили абзацев в текстовом блоке */
+        .about-text p {
+            margin-bottom: 15px; /* Отступ снизу между абзацами */
+        }
+        
+        /* Сетка для отображения команды */
+        .team-grid {
+            display: grid; /* Используем CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Адаптивные колонки */
+            gap: 30px; /* Расстояние между элементами */
+            margin-top: 40px; /* Отступ сверху */
+        }
+        
+        /* Стили карточки члена команды */
+        .team-member {
+            text-align: center; /* Выравнивание по центру */
+        }
+        
+        /* Стили фото члена команды */
+        .team-member img {
+            width: 150px; /* Ширина фото */
+            height: 150px; /* Высота фото */
+            border-radius: 50%; /* Круглое фото */
+            object-fit: cover; /* Обрезка фото с сохранением пропорций */
+            margin-bottom: 15px; /* Отступ снизу */
+        }
+        
+        /* Стили подвала сайта */
+        footer {
+            background-color: #33272a; /* Темный фон */
+            color: white; /* Белый текст */
+            padding: 40px 0 20px; /* Внутренние отступы */
+        }
+        
+        /* Сетка для содержимого подвала */
+        .footer-content {
+            display: grid; /* Используем CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Адаптивные колонки */
+            gap: 30px; /* Расстояние между элементами */
+            margin-bottom: 30px; /* Отступ снизу */
+        }
+        
+        /* Стили заголовков в подвале */
+        .footer-section h3 {
+            margin-bottom: 20px; /* Отступ снизу */
+            font-size: 1.2rem; /* Размер шрифта */
+            color: #f582ae; /* Цвет текста */
+        }
+        
+        /* Стили текста и ссылок в подвале */
+        .footer-section p, .footer-section a {
+            color: #bdc3c7; /* Цвет текста */
+            margin-bottom: 10px; /* Отступ снизу */
+            display: block; /* Блочное отображение */
+            text-decoration: none; /* Убираем подчеркивание */
+        }
+        
+        /* Стили ссылок при наведении в подвале */
+        .footer-section a:hover {
+            color: #f582ae; /* Цвет при наведении */
+        }
+        
+        /* Стили копирайта */
+        .copyright {
+            text-align: center; /* Выравнивание по центру */
+            padding-top: 20px; /* Отступ сверху */
+            border-top: 1px solid rgba(255, 255, 255, 0.1); /* Верхняя граница */
+            color: #bdc3c7; /* Цвет текста */
+        }
+        
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column; /* Вертикальное расположение элементов */
+                text-align: center; /* Выравнивание по центру */
+            }
+            
+            .logo {
+                margin-bottom: 15px; /* Отступ снизу */
+                justify-content: center; /* Выравнивание по центру */
+            }
+            
+            nav ul {
+                flex-direction: column; /* Вертикальное меню */
+                align-items: center; /* Выравнивание по центру */
+            }
+            
+            nav ul li {
+                margin: 10px 0; /* Отступы между пунктами меню */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <!-- Исправленный логотип с полным base64-кодом -->
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBmaWxsPSIjZjk4MmFlIj48cGF0aCBkPSJNMTY1LjkgMTA2LjJjLTE1LjQgOS43LTI1LjUgMjcuNS0yNS41NDcgNDcuMyAwIDIwLjIgMTAuMiAzOC4xIDI1LjcgNDcuOGwzLjEgMS45LTQuNSA1LjljLTUuNSA3LjEtNC44IDE3LjIgMS44IDIzLjQgNi4zIDUuOSAxNi4xIDYuMiAyMi43LjdsNzcuOS02MC4xYzYuOS01LjQgOC4yLTE1LjQgMi45LTIyLjlMNjkuNCAzNS4xYy01LjMtNy40LTE1LjQtOC45LTIyLjgtMy42LTcuNCA1LjMtOC45IDE1LjQtMy42IDIyLjhMOTAgMTQ0LjNsLTQuNiA1LjgtMy4xLTEuOWMtMjQuOC0xNS41LTM5LjEtNDQuNC0zOS4wOC03NS41LjAzLTM1LjQgMTQuNi02MC4zIDM5LjYtNzUuN0MxMDAuNi0zLjkgMTMxLjItMy42IDE1NiA5LjVsMTIwLjYgODcuNCAzMCAzMS40LTQ3LjQgMzYuNEwxNjUuOSAxMDYuMnpNNDQ2LjcgNDA1LjhsLTMuMSAxLjkgNC42IDUuOGM1LjMgNy40IDMuOCAxNy41LTMuNiAyMi44LTcuNCA1LjMtMTcuNSAzLjgtMjIuOC0zLjZMMjI0LjUgMjQ2LjhsLTQ3LjQgMzYuNCAzMCAzMS40IDExOS45IDg3LjFjMjQuOSAxNS40IDU1LjUgMTUuMiA4MC4zLS4zIDI0LjgtMTUuNSAzOS4xLTQ0LjQgMzkuMS03NS41cy0xNC4zLTYwLTM5LjEtNzUuNWwtNzcuOS02MC4xYy02LjYtNS41LTE2LjQtNS4yLTIyLjctLjctNi42IDUuMi03LjMgMTUuMy0xLjggMjIuOWwtNC41IDUuOSAzLjEgMS45YzE1LjQgOS43IDI1LjUgMjcuNSAyNS41IDQ3LjggMCAyMC4zLTEwLjEgMzguMS0yNS41IDQ3Ljh6Ii8+PC9zdmc+" alt="Логотип Lovepets">
+                <h1>Lovepets</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О Питомнике</a></li>
+                    <li><a href="catalog.html">Наши питомцы</a></li>
+                    <li><a href="price.html">Стоимость</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Контент страницы -->
+    <section class="page-content">
+        <div class="container">
+            <h2 class="section-title">О нашем питомнике</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Lovepets - это питомник с более чем 10-летней историей, где мы с любовью и заботой выращиваем здоровых и счастливых животных. Наша миссия - находить любящие дома для наших питомцев и способствовать ответственному отношению к животным.</p>
+                    <p>Мы гордимся тем, что все наши животные содержатся в прекрасных условиях, получают качественное питание, регулярный ветеринарный уход и, самое главное, много любви и внимания от нашего персонала.</p>
+                    <p>Наш питомник специализируется на разведении собак и кошек редких и популярных пород. Мы тщательно следим за генетическим здоровьем наших производителей и постоянно улучшаем качество поголовья.</p>
+                </div>
+                
+                <h3 style="text-align: center; margin: 40px 0 20px; color: #f582ae;">Наша команда</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <!-- Замените путь на корректный или используйте placeholder -->
+                        <img src="я.jpg">
+                        <h4>Валеркинс</h4>
+                        <p>Основатель питомника, ветеринар с 15-летним стажем</p>
+                    </div>
+                    <div class="team-member">
+                        <!-- Замените путь на корректный или используйте placeholder -->
+                        <img src="Кириллч.jpg">
+                        <h4>Кирилл</h4>
+                        <p>Кинолог, специалист по дрессировке</p>
+                    </div>
+                    <div class="team-member">
+                        <!-- Замените путь на корректный или используйте placeholder -->
+                        <img src="нея.jpg">
+                        <h4>Ольга</h4>
+                        <p>Заводчик кошек, фелинолог</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О питомнике</h3>
+                    <p>Lovepets - питомник с любовью и заботой относящийся к нашим животным. Мы занимаемся разведением породистых собак и кошек уже более 10 лет.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Дружбы животных, д. 15</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@lovepets.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О питомнике</a>
+                    <a href="catalog.html">Наши питомцы</a>
+                    <a href="price.html">Стоимость</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lovepets. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

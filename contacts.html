@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Lovepets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fef6e4;
+            color: #33272a;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, #8bd3dd, #f582ae);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Навигационное меню */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: #33272a;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Контент страницы */
+        .page-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #33272a;
+            font-size: 2rem;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .contact-info {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-info h3 {
+            color: #f582ae;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            color: #8bd3dd;
+        }
+        
+        .contact-text {
+            flex: 1;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 5px;
+            color: #33272a;
+        }
+        
+        .contact-text p, .contact-text a {
+            color: #594a4e;
+            text-decoration: none;
+        }
+        
+        .contact-text a:hover {
+            color: #f582ae;
+        }
+        
+        .business-hours {
+            margin-top: 30px;
+        }
+        
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .hours-table tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+        
+        .hours-table td {
+            padding: 8px 0;
+        }
+        
+        .hours-table td:first-child {
+            font-weight: 500;
+        }
+        
+        .map-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .map-container h3 {
+            color: #f582ae;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .map {
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .contact-form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+        
+        .contact-form-container h3 {
+            color: #f582ae;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: #f582ae;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e2739f;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #33272a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #f582ae;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: #f582ae;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 968px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBmaWxsPSIjZjk4MmFlIj48cGF0aCBkPSJNMTY1LjkgMTA2LjJjLTE1LjQgOS43LTI1LjUgMjcuNS0yNS41NDcgNDcuMyAwIDIwLjIgMTAuMiAzOC4xIDI1LjcgNDcuOGwzLjEgMS45LTQuNSA1LjljLTUuNSA3LjEtNC44IDE3LjIgMS44IDIzLjQgNi4zIDUuOSAxNi4xIDYuMiAyMi43LjdsNzcuOS02MC4xYzYuOS01LjQgOC4yLTE1LjQgMi45LTIyLjlMNjkuNCAzNS4xYy01LjMtNy40LTE1LjQtOC45LTIyLjgtMy42LTcuNCA1LjMtOC45IDE1LjQtMy42IDIyLjhMOTAgMTQ0LjNsLTQuNiA1LjgtMy4xLTEuOWMtMjQuOC0xNS41LTM5LjEtNDQuNC0zOS4wOC03NS41LjAzLTMxLjQgMTQuNi02MC4zIDM5LjYtNzUuN0MxMDAuNi0zLjkgMTMxLjItMy42IDE1NiA5LjVsMTIwLjYgODcuNCAzMCAzMS40LTQ3LjQgMzYuNEwxNjUuOSAxMDYuMnpNNDQ2LjcgNDA1LjhsLTMuMSAxLjkgNC42IDUuOGM1LjMgNy40IDMuOCAxNy41LTMuNiAyMi44LTcuNCA1LjMtMTcuNSAzLjgtMjIuOC0zLjZMMjI0LjUgMjQ2LjhsLTQ3LjQgMzYuNCAzMCAzMS40IDExOS45IDg3LjFjMjQuOSAxNS40IDU1LjUgMTUuMiA4MC4zLS4zIDI0LjgtMTUuNSAzOS4xLTQ0LjQgMzkuMS03NS41cy0xNC4zLTYwLTM5LjEtNzUuNWwtNzcuOS02MC4xYy02LjYtNS41LTE2LjQtNS4yLTIyLjctLjctNi42IDUuMi03LjMgMTUuMy0xLjggMjIuOWwtNC41IDUuOSAzLjEgMS45YzE1LjQgOS43IDI1LjUgMjcuNSAyNS41IDQ3LjggMCAyMC4zLTEwLjEgMzguMS0yNS41IDQ3Ljh6Ii8+PC9zdmc+" alt="Логотип Lovepets">
+                <h1>Lovepets</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О Питомнике</a></li>
+                    <li><a href="catalog.html">Наши питомцы</a></li>
+                    <li><a href="price.html">Стоимость</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Контент страницы -->
+    <section class="page-content">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Наши контакты</h3>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Адрес</h4>
+                                <p>г. Москва, ул. Дружбы животных, д. 15</p>
+                                <p>Ближайшее метро: Петровско-Разумовская (10 минут пешком)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p><a href="mailto:info@lovepets.ru">info@lovepets.ru</a></p>
+                                <p><a href="mailto:adoption@lovepets.ru">adoption@lovepets.ru</a> (для вопросов усыновления)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Телефоны</h4>
+                                <p><a href="tel:+74951234567">+7 (495) 123-45-67</a> (основной)</p>
+                                <p><a href="tel:+79851234567">+7 (985) 123-45-67</a> (WhatsApp, Telegram)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="business-hours">
+                        <h4>Режим работы</h4>
+                        <table class="hours-table">
+                            <tr>
+                                <td>Понедельник - Пятница</td>
+                                <td>9:00 - 20:00</td>
+                            </tr>
+                            <tr>
+                                <td>Суббота</td>
+                                <td>10:00 - 18:00</td>
+                            </tr>
+                            <tr>
+                                <td>Воскресенье</td>
+                                <td>10:00 - 16:00</td>
+                            </tr>
+                            <tr>
+                                <td>Приём по записи</td>
+                                <td>Ежедневно</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <h3>Как нас найти</h3>
+                    <div class="map">
+                        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A0e4a5f6b4e5e7e3e7a4a2e4a5f6b4e5e7e3e7a4a2e4a5f6b4e5e7e3e7a4a2e4a5f6b4e5&amp;source=constructor" width="100%" height="100%" frameborder="0"></iframe>
+                    </div>
+                    <p style="margin-top: 15px; text-align: center;">Используйте карту для построения маршрута к нашему питомнику</p>
+                </div>
+            </div>
+            
+            <div class="contact-form-container">
+                <h3>Свяжитесь с нами</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Сообщение</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О питомнике</h3>
+                    <p>Lovepets - питомник с любовью и заботой относящийся к нашим животным. Мы занимаемся разведением породистых собак и кошек уже более 10 лет.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Дружбы животных, д. 15</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@lovepets.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О питомнике</a>
+                    <a href="catalog.html">Наши питомцы</a>
+                    <a href="price.html">Стоимость</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lovepets. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка формы обратной связи
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

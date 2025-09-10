@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоимость - Lovepets</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fef6e4;
+            color: #33272a;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, #8bd3dd, #f582ae);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Навигационное меню */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: #33272a;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Контент страницы */
+        .page-content {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #33272a;
+            font-size: 2rem;
+        }
+        
+        .price-tables {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .price-table {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table-header {
+            background-color: #f582ae;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .table-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        
+        .table-content {
+            padding: 20px;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .price-row:last-child {
+            border-bottom: none;
+        }
+        
+        .service-name {
+            font-weight: 500;
+            flex: 2;
+        }
+        
+        .service-price {
+            color: #f582ae;
+            font-weight: bold;
+            flex: 1;
+            text-align: right;
+        }
+        
+        .service-description {
+            font-size: 0.9rem;
+            color: #594a4e;
+            margin-top: 5px;
+        }
+        
+        .note {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #8bd3dd;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .included-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+        
+        .included-list li {
+            margin-bottom: 10px;
+        }
+        
+        .promotion {
+            background-color: #fef3cd;
+            border-left: 4px solid #f582ae;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .faq-section {
+            margin-top: 50px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            font-weight: bold;
+            color: #33272a;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #33272a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #f582ae;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: #f582ae;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .price-tables {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBmaWxsPSIjZjk4MmFlIj48cGF0aCBkPSJNMTY1LjkgMTA2LjJjLTE1LjQgOS43LTI1LjUgMjcuNS0yNS41NDcgNDcuMyAwIDIwLjIgMTAuMiAzOC4xIDI1LjcgNDcuOGwzLjEgMS45LTQuNSA1LjljLTUuNSA3LjEtNC44IDE3LjIgMS44IDIzLjQgNi4yIDUuOSAxNi4xIDYuMiAyMi43LjdsNzcuOS02MC4xYzYuOS01LjQgOC4yLTE1LjQgMi45LTIyLjlMNjkuNCAzNS4xYy01LjMtNy40LTE1LjQtOC45LTIyLjgtMy42LTcuNCA1LjMtOC45IDE1LjQtMy42IDIyLjhMOTAgMTQ0LjNsLTQuNiA1LjgtMy4xLTEuOWMtMjQuOC0xNS41LTM5LjEtNDQuNC0zOS4wOC03NS41LjAzLTMxLjQgMTQuNi02MC4zIDM5LjYtNzUuN0MxMDAuNi0zLjkgMTMxLjItMy42IDE1NiA5LjVsMTIwLjYgODcuNCAzMCAzMS40LTQ3LjQgMzYuNEwxNjUuOSAxMDYuMnpNNDQ2LjcgNDA1LjhsLTMuMSAxLjkgNC42IDUuOGM1LjMgNy40IDMuOCAxNy41LTMuNiAyMi44LTcuNCA1LjMtMTcuNSAzLjgtMjIuOC0zLjZMMjI0LjUgMjQ2LjhsLTQ3LjQgMzYuNCAzMCAzMS40IDExOS45IDg3LjFjMjQuOSAxNS40IDU1LjUgMTUuMiA4MC4zLS4zIDI0LjgtMTUuNSAzOS4xLTQ0LjQgMzkuMS03NS41cy0xNC4zLTYwLTM5LjEtNzUuNWwtNzcuOS02MC4xYy02LjYtNS41LTE2LjQtNS4yLTIyLjctLjctNi42IDUuMi03LjMgMTUuMy0xLjggMjIuOWwtNC41IDUuOSAzLjEgMS45YzE1LjQgOS43IDI1LjUgMjcuNSAyNS41IDQ3LjggMCAyMC4zLTEwLjEgMzguMS0yNS41IDQ3Ljh6Ii8+PC9zdmc+" alt="Логотип Lovepets">
+                <h1>Lovepets</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О Питомнике</a></li>
+                    <li><a href="catalog.html">Наши питомцы</a></li>
+                    <li><a href="price.html">Стоимость</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Контент страницы -->
+    <section class="page-content">
+        <div class="container">
+            <h2 class="section-title">Наши услуги и цены</h2>
+            
+            <div class="price-tables">
+                <div class="price-table">
+                    <div class="table-header">
+                        <h3>Стоимость собак</h3>
+                    </div>
+                    <div class="table-content">
+                        <div class="price-row">
+                            <div class="service-name">
+                                Щенки лабрадора
+                                <div class="service-description">Здоровые, привитые, с документами</div>
+                            </div>
+                            <div class="service-price">25 000 - 40 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Щенки немецкой овчарки
+                                <div class="service-description">От рабочих линий, с родословной</div>
+                            </div>
+                            <div class="service-price">30 000 - 45 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Щенки таксы
+                                <div class="service-description">Миниатюрные, стандартные, разные окрасы</div>
+                            </div>
+                            <div class="service-price">20 000 - 35 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Взрослые собаки
+                                <div class="service-description">Привитые, обученные, социализированные</div>
+                            </div>
+                            <div class="service-price">5 000 - 15 000 ₽</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-table">
+                    <div class="table-header">
+                        <h3>Стоимость кошек</h3>
+                    </div>
+                    <div class="table-content">
+                        <div class="price-row">
+                            <div class="service-name">
+                                Котята британской породы
+                                <div class="service-description">Плюшевые, различных окрасов</div>
+                            </div>
+                            <div class="service-price">18 000 - 30 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Котята мейн-кун
+                                <div class="service-description">Крупные, дружелюбные, с кисточками</div>
+                            </div>
+                            <div class="service-price">35 000 - 60 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Котята сфинкса
+                                <div class="service-description">Гипоаллергенные, теплолюбивые</div>
+                            </div>
+                            <div class="service-price">30 000 - 50 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Взрослые кошки
+                                <div class="service-description">Приученные к лотку и когтеточке</div>
+                            </div>
+                            <div class="service-price">3 000 - 10 000 ₽</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-table">
+                    <div class="table-header">
+                        <h3>Дополнительные услуги</h3>
+                    </div>
+                    <div class="table-content">
+                        <div class="price-row">
+                            <div class="service-name">
+                                Первичная консультация
+                                <div class="service-description">Подбор питомца, советы по уходу</div>
+                            </div>
+                            <div class="service-price">Бесплатно</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Доставка питомца
+                                <div class="service-description">По Москве в пределах МКАД</div>
+                            </div>
+                            <div class="service-price">1 500 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Стартовый набор
+                                <div class="service-description">Корм, миски, игрушки, наполнитель</div>
+                            </div>
+                            <div class="service-price">3 000 - 5 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Груминг перед передачей
+                                <div class="service-description">Стрижка когтей, купание, чистка ушей</div>
+                            </div>
+                            <div class="service-price">1 000 ₽</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="price-table">
+                    <div class="table-header">
+                        <h3>Ветеринарные услуги</h3>
+                    </div>
+                    <div class="table-content">
+                        <div class="price-row">
+                            <div class="service-name">
+                                Первичный осмотр ветеринара
+                                <div class="service-description">Консультация, общий осмотр</div>
+                            </div>
+                            <div class="service-price">1 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Вакцинация
+                                <div class="service-description">Комплексная прививка</div>
+                            </div>
+                            <div class="service-price">1 500 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Чипирование
+                                <div class="service-description">Внесение в международную базу</div>
+                            </div>
+                            <div class="service-price">2 000 ₽</div>
+                        </div>
+                        
+                        <div class="price-row">
+                            <div class="service-name">
+                                Оформление ветеринарного паспорта
+                                <div class="service-description">С отметками о прививках</div>
+                            </div>
+                            <div class="service-price">500 ₽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note">
+                <h3>Что входит в стоимость питомца?</h3>
+                <ul class="included-list">
+                    <li>Полный комплект документов (родословная, ветеринарный паспорт)</li>
+                    <li>Первичные прививки по возрасту и обработка от паразитов</li>
+                    <li>Ветеринарный осмотр перед передачей новым владельцам</li>
+                    <li>Консультация по содержанию и уходу за питомцем</li>
+                    <li>Поддержка и консультации в течение первого месяца</li>
+                </ul>
+            </div>
+            
+            <div class="promotion">
+                <h3>Специальное предложение!</h3>
+                <p>При одновременном приобретении двух питомцев - скидка 15% на второго питомца! Также мы предлагаем программу trade-in для владельцев, которые хотят обновить питомца.</p>
+            </div>
+            
+            <div class="faq-section">
+                <h3 class="section-title">Часто задаваемые вопросы</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Почему такая разница в ценах на животных?</div>
+                    <p>Цена зависит от породы, родословной, возраста, наличия документов и титулов родителей. Выставочные животные стоят дороже питомцев "для души".</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Можно ли оплатить в рассрочку?</div>
+                    <p>Да, мы предлагаем беспроцентную рассрочку на 3 месяца при первоначальном взносе 50%. Для оформления необходим паспорт.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Возможен ли торг?</div>
+                    <p>В некоторых случаях мы можем предложить скидку, особенно если животное долго находится у нас или если вы берете взрослое животное.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Что делать, если у животного обнаружатся проблемы со здоровьем?</div>
+                    <p>Мы предоставляем гарантию 14 дней на все выявленные врожденные заболевания. В течение этого времени вы можете вернуть животное или получить компенсацию на лечение.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О питомнике</h3>
+                    <p>Lovepets - питомник с любовью и заботой относящийся к нашим животным. Мы занимаемся разведением породистых собак и кошек уже более 10 лет.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Дружбы животных, д. 15</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@lovepets.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О питомнике</a>
+                    <a href="catalog.html">Наши питомцы</a>
+                    <a href="price.html">Стоимость</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lovepets. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

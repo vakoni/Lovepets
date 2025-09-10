@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovepets - домашние питомцы с любовью</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #fef6e4;
+            color: #33272a;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Шапка сайта */
+        header {
+            background: linear-gradient(135deg, #8bd3dd, #f582ae);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            margin-right: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        /* Навигационное меню */
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            color: #33272a;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Баннер */
+        .banner {
+            background: url('https://placehold.co/1200x400/f582ae/ffffff?text=Lovepets—Дом+с+любовью') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #33272a;
+            padding: 0 20px;
+        }
+        
+        .banner h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        .banner p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #f582ae;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #e2739f;
+            transform: translateY(-3px);
+        }
+        
+        /* Секция с питомцами */
+        .pets {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #33272a;
+            font-size: 2rem;
+        }
+        
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pet-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pet-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .pet-info {
+            padding: 20px;
+        }
+        
+        .pet-info h3 {
+            margin-bottom: 10px;
+            color: #33272a;
+        }
+        
+        .pet-info p {
+            color: #594a4e;
+            margin-bottom: 15px;
+        }
+        
+        .pet-price {
+            font-weight: bold;
+            color: #f582ae;
+            font-size: 1.2rem;
+        }
+        
+        /* Преимущества */
+        .advantages {
+            background-color: #8bd3dd;
+            padding: 60px 0;
+            color: white;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .advantage-item {
+            padding: 20px;
+        }
+        
+        .advantage-item h3 {
+            margin: 15px 0;
+        }
+        
+        /* Футер */
+        footer {
+            background-color: #33272a;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #f582ae;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .footer-section a:hover {
+            color: #f582ae;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .banner h2 {
+                font-size: 2rem;
+            }
+            
+            .banner p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiBmaWxsPSIjZjk4MmFlIj48cGF0aCBkPSJNMTY1LjkgMTA2LjJjLTE1LjQgOS43LTI1LjUgMjcuNS0yNS41NDcgNDcuMyAwIDIwLjIgMTAuMiAzOC4xIDI1LjcgNDcuOGwzLjEgMS45LTQuNSA1LjljLTUuNSA3LjEtNC44IDE3LjIgMS44IDIzLjQgNi4zIDUuOSAxNi4xIDYuMiAyMi43LjdsNzcuOS02MC4xYzYuOS01LjQgOC4yLTE1LjQgMi45LTIyLjlMNjkuNCAzNS4xYy01LjMtNy40LTE1LjQtOC45LTIyLjgtMy42LTcuNCA1LjMtOC45IDE1LjQtMy42IDIyLjhMOTAgMTQ0LjNsLTQuNiA1LjgtMy4xLTEuOWMtMjQuOC0xNS41LTM5LjEtNDQuNC0zOS4wOC03NS41LjAzLTMxLjQgMTQuNi02MC4zIDM5LjYtNzUuN0MxMDAuNi0zLjkgMTMxLjItMy42IDE1NiA5LjVsMTIwLjYgODcuNCAzMCAzMS40LTQ3LjQgMzYuNEwxNjUuOSAxMDYuMnpNNDQ2LjcgNDA1LjhsLTMuMSAxLjkgNC42IDUuOGM1LjMgNy40IDMuOCAxNy41LTMuNiAyMi44LTcuNCA1LjMtMTcuNSAzLjgtMjIuOC0zLjZMMjI0LjUgMjQ2LjhsLTQ3LjQgMzYuNCAzMCAzMS40IDExOS45IDg3LjFjMjQuOSAxNS40IDU1LjUgMTUuMiA4MC4zLS4zIDI0LjgtMTUuNSAzOS4xLTQ0LjQgMzkuMS03NS41cy0xNC4zLTYwLTM5LjEtNzUuNWwtNzcuOS02MC4xYy02LjYtNS41LTE2LjQtNS4yLTIyLjctLjctNi42IDUuMi03LjMgMTUuMy0xLjggMjIuOWwtNC41IDUuOSAzLjEgMS45YzE1LjQgOS43IDI1LjUgMjcuNSAyNS41IDQ3LjggMCAyMC4zLTEwLjEgMzguMS0yNS41IDQ3Ljh6Ii8+PC9zdmc+" alt="Логотип Lovepets">
+                <h1>Lovepets</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О Питомнике</a></li>
+                    <li><a href="catalog.html">Наши питомцы</a></li>
+                    <li><a href="price.html">Стоимость</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Баннер с рекламным обращением -->
+    <section class="banner">
+        <h2>Домашние питомцы с любовью и заботой</h2>
+        <p> </p>
+        <a href="catalog.html" class="btn">Посмотреть питомцев</a>
+    </section>
+
+    <!-- Секция с питомцами -->
+    <section class="pets">
+        <div class="container">
+            <h2 class="section-title">Наши питомцы</h2>
+            <div class="pets-grid">
+                <div class="pet-card">
+                    <img src="торт.jpg">
+                    <div class="pet-info">
+                        <h3>Щенки</h3>
+                        <p>Здоровые и активные щенки от проверенных заводчиков. Все привиты, с документами.</p>
+                        <span class="pet-price">от 15 000 ₽</span>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <img src="кит.jpg">
+                    <div class="pet-info">
+                        <h3>Котята</h3>
+                        <p>Милые и игривые котята разных пород. Приучены к лотку и когтеточке.</p>
+                        <span class="pet-price">от 10 000 ₽</span>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <img src="малый.jpg">
+                    <div class="pet-info">
+                        <h3>Взрослые собаки</h3>
+                        <p>Воспитанные взрослые собаки, ищущие новый дом и любящих хозяев.</p>
+                        <span class="pet-price">от 5 000 ₽</span>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <img src="Кириллч.jpg">
+                    <div class="pet-info">
+                        <h3>Взрослые кошки</h3>
+                        <p>Ласковые взрослые кошки, которые станут прекрасными компаньонами.</p>
+                        <span class="pet-price">от 3 000 ₽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="advantages">
+        <div class="container">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <h3>Здоровые питомцы</h3>
+                    <p>Все животные имеют ветеринарные паспорта и прививки по возрасту</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Консультация</h3>
+                    <p>Поможем с выбором и дадим рекомендации по уходу за питомцем</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Поддержка</h3>
+                    <p>Всегда на связи после приобретения питомца для консультаций</p>
+                </div>
+                <div class="advantage-item">
+                    <h3>Документы</h3>
+                    <p>Предоставляем все необходимые документы на животное</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О питомнике</h3>
+                    <p>Lovepets - питомник с любовью и заботой относящийся к нашим животным. Мы занимаемся разведением породистых собак и кошек уже более 10 лет.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>г. Москва, ул. Дружбы животных, д. 15</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@lovepets.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Ссылки</h3>
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О питомнике</a>
+                    <a href="catalog.html">Наши питомцы</a>
+                    <a href="price.html">Стоимость</a>
+                    <a href="contacts.html">Контакты</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lovepets. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
